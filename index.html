@@ -3,212 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prof. Jianbo Chang | Hydroecology & Sturgeon Conservation | Wuhan University</title>
+  <title>Prof. Jianbo Chang | Hydroecology &amp; Sturgeon Conservation | Wuhan University</title>
   <style>
-    :root {
-      --primary: #0b3954;
-      --primary-light: #165b82;
-      --accent: #0077b6;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
+    :root { --primary: #0b3954; --primary-light: #165b82; --accent: #0077b6; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.68;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    header {
-      background: var(--primary);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-    .nav-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .brand { font-size: 1.18rem; font-weight: 700; letter-spacing: 0.3px; }
-    .nav-links { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; font-size: 0.94rem; }
-    .nav-links a { color: #e2e8f0; transition: color 0.2s; }
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    .nav-wrap { max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { font-size: 1.15rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 1.4rem; font-size: 0.94rem; }
+    .nav-links a { color: #e2e8f0; }
     .nav-links a:hover { color: #fff; text-decoration: none; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 2.2rem 1.5rem; }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.2rem;
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: 2.2rem;
-      align-items: start;
-      box-shadow: 0 4px 14px rgba(11, 57, 84, 0.05);
-      margin-bottom: 2rem;
-    }
-    .avatar-box {
-      width: 185px;
-      height: 230px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #e2e8f0;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      text-align: center;
-      padding: 0.5rem;
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; display: grid; grid-template-columns: 185px 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem; }
+    .avatar-box { width: 185px; height: 230px; border-radius: 10px; overflow: hidden; background: #e2e8f0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.88rem; text-align: center; }
     .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-info h1 { font-size: 1.9rem; color: var(--primary); margin-bottom: 0.3rem; }
-    .hero-titles { font-weight: 600; color: var(--primary-light); margin-bottom: 0.9rem; font-size: 1rem; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
-    .badge {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-      padding: 0.22rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-    .badge.editor {
-      background: #ecfdf5;
-      color: #065f46;
-      border-color: #a7f3d0;
-    }
-    .hero-bio { color: #334155; font-size: 0.96rem; margin-bottom: 1.25rem; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.9rem; }
-    .pill-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.42rem 0.95rem;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: var(--primary);
-      font-weight: 500;
-      border: 1px solid var(--border);
-    }
+    .hero-info h1 { font-size: 1.85rem; color: var(--primary); margin-bottom: 0.3rem; }
+    .hero-titles { font-weight: 600; color: var(--primary-light); margin-bottom: 0.9rem; font-size: 0.98rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .badge { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 500; }
+    .badge.editor { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .hero-bio { color: #334155; font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.9rem; }
+    .pill-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem; border-radius: 8px; background: #f1f5f9; color: var(--primary); font-weight: 500; border: 1px solid var(--border); }
     .pill-link:hover { background: #e2e8f0; text-decoration: none; }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.4rem;
-    }
-    .metric-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      text-align: center;
-    }
-    .metric-num { font-size: 1.85rem; font-weight: 800; color: var(--primary); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 2.2rem; }
+    .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; text-align: center; }
+    .metric-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
     .metric-label { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
-    section { margin-bottom: 2.6rem; }
-    h2.sec-title {
-      font-size: 1.42rem;
-      color: var(--primary);
-      border-left: 4px solid var(--accent);
-      padding-left: 0.8rem;
-      margin-bottom: 1.25rem;
-    }
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-    .pillar-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.45rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    }
-    .pillar-card h3 { color: var(--primary-light); font-size: 1.08rem; margin-bottom: 0.65rem; }
+    section { margin-bottom: 2.5rem; }
+    h2.sec-title { font-size: 1.4rem; color: var(--primary); border-left: 4px solid var(--accent); padding-left: 0.8rem; margin-bottom: 1.2rem; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .pillar-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; }
+    .pillar-card h3 { color: var(--primary-light); font-size: 1.06rem; margin-bottom: 0.6rem; }
     .pillar-card p { font-size: 0.93rem; color: #334155; }
-    .filter-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
-      align-items: center;
-    }
-    .filter-bar input, .filter-bar select {
-      padding: 0.48rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
+    .filter-bar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; align-items: center; }
+    .filter-bar input, .filter-bar select { padding: 0.48rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; }
     .filter-bar input { flex: 1; min-width: 240px; }
-    .archive-list {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.45rem;
-    }
-    .archive-item {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.94rem;
-    }
+    .archive-list { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.4rem; }
+    .archive-item { padding: 0.8rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.94rem; }
     .archive-item:last-child { border-bottom: none; }
-    .sci-pill {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.74rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      margin-left: 0.4rem;
-      font-weight: 600;
-    }
-    .ei-pill {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.74rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      margin-left: 0.3rem;
-      font-weight: 600;
-    }
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.45rem 1.85rem;
-    }
+    .sci-pill { display: inline-block; background: #dcfce7; color: #166534; font-size: 0.74rem; padding: 0.1rem 0.45rem; border-radius: 4px; margin-left: 0.4rem; font-weight: 600; }
+    .ei-pill { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.74rem; padding: 0.1rem 0.45rem; border-radius: 4px; margin-left: 0.3rem; font-weight: 600; }
+    .info-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.8rem; }
     .info-box ul { padding-left: 1.2rem; }
     .info-box li { margin-bottom: 0.6rem; font-size: 0.94rem; color: #334155; }
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-      margin-top: 3rem;
-    }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 3rem; }
     @media (max-width: 720px) {
       .hero { grid-template-columns: 1fr; text-align: center; }
       .avatar-box { margin: 0 auto; }
@@ -230,10 +72,9 @@
 </header>
 
 <div class="container">
-
   <div class="hero">
     <div class="avatar-box">
-      <img src="photo.jpg" alt="Prof. Jianbo Chang" onerror="this.style.display='none'; this.parentElement.innerHTML='Place photo.jpg<br>in the same folder';" />
+      <img src="photo.jpg" alt="Prof. Jianbo Chang" onerror="this.style.display='none'; this.parentElement.innerHTML='Photo unavailable';" />
     </div>
     <div class="hero-info">
       <h1>Jianbo Chang, Ph.D.</h1>
@@ -280,7 +121,7 @@
         <h3>Endangered Sturgeon &amp; Fish Conservation</h3>
         <p>Long-term field monitoring, spawning habitat characterization, environmental DNA (eDNA) surveillance, and conservation strategies for the Chinese sturgeon (<i>Acipenser sinensis</i>) and endemic fishes of the Yangtze River.</p>
       </div>
-        <div class="pillar-card">
+      <div class="pillar-card">
         <h3>Eco-Hydraulics &amp; Reservoir Operation</h3>
         <p>Investigating the ecological impacts of cascade hydropower dams, flow-sediment regime alterations, fishway hydraulics, and ecological operation of large reservoirs.</p>
       </div>
@@ -302,7 +143,7 @@
         <option value="EI">EI Indexed</option>
       </select>
     </div>
-    <div class="archive-list" id="pubList">Loading publications from publications.csv...</div>
+        <div class="archive-list" id="pubList">Loading publications from publications.csv...</div>
   </section>
 
   <section id="service">
@@ -316,7 +157,6 @@
       </ul>
     </div>
   </section>
-
 </div>
 
 <footer>
@@ -420,4 +260,3 @@
 </script>
 </body>
 </html>
-
