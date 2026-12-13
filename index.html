@@ -143,32 +143,6 @@
     }
     .pillar-card h3 { color: var(--primary-light); font-size: 1.08rem; margin-bottom: 0.65rem; }
     .pillar-card p { font-size: 0.93rem; color: #334155; }
-    .pub-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.45rem;
-      margin-bottom: 0.95rem;
-    }
-    .pub-tag {
-      display: inline-block;
-      font-size: 0.77rem;
-      padding: 0.16rem 0.6rem;
-      border-radius: 4px;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 600;
-      margin-bottom: 0.45rem;
-    }
-    .pub-cite { font-size: 0.96rem; color: #0f172a; margin-bottom: 0.5rem; }
-    .pub-highlight {
-      font-size: 0.89rem;
-      color: #475569;
-      background: #f8fafc;
-      padding: 0.6rem 0.85rem;
-      border-radius: 6px;
-      border-left: 3px solid #94a3b8;
-    }
     .filter-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -194,9 +168,9 @@
       padding: 1rem 1.45rem;
     }
     .archive-item {
-      padding: 0.75rem 0;
+      padding: 0.85rem 0;
       border-bottom: 1px solid #f1f5f9;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
     }
     .archive-item:last-child { border-bottom: none; }
     .sci-pill {
@@ -207,6 +181,16 @@
       padding: 0.1rem 0.45rem;
       border-radius: 4px;
       margin-left: 0.4rem;
+      font-weight: 600;
+    }
+    .ei-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.74rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.3rem;
       font-weight: 600;
     }
     .info-box {
@@ -239,9 +223,8 @@
     <div class="brand">Prof. Jianbo Chang | Wuhan University</div>
     <nav class="nav-links">
       <a href="#contributions">Research Pillars</a>
-      <a href="#selected">Selected Works</a>
       <a href="#archive">Full Publications</a>
-      <a href="#service">Leadership &amp; Grants</a>
+      <a href="#service">Leadership &amp; Service</a>
     </nav>
   </div>
 </header>
@@ -270,7 +253,7 @@
       <div class="hero-links">
         <a class="pill-link" href="mailto:changjb@whu.edu.cn">📧 changjb@whu.edu.cn</a>
         <a class="pill-link" href="https://google.com" target="_blank">🎓 Google Scholar (Citations: 4,600+ | H-index: 37)</a>
-        <a class="pill-link" href="https://whu.edu.cn" target="_blank">🏛️ Institute of Hydroecology, WHU</a>
+        <a class="pill-link" href="https://whu.edu.cn" target="_blank">🏛 Institute of Hydroecology, WHU</a>
       </div>
     </div>
   </div>
@@ -288,3 +271,153 @@
       <div class="metric-num" id="stat-sci">91</div>
       <div class="metric-label">SCI-Indexed Journal Articles</div>
     </div>
+  </div>
+
+  <section id="contributions">
+    <h2 class="sec-title">Research Pillars</h2>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h3>Endangered Sturgeon &amp; Fish Conservation</h3>
+        <p>Long-term field monitoring, spawning habitat characterization, environmental DNA (eDNA) surveillance, and conservation strategies for the Chinese sturgeon (<i>Acipenser sinensis</i>) and endemic fishes of the Yangtze River.</p>
+      </div>
+        <div class="pillar-card">
+        <h3>Eco-Hydraulics &amp; Reservoir Operation</h3>
+        <p>Investigating the ecological impacts of cascade hydropower dams, flow-sediment regime alterations, fishway hydraulics, and ecological operation of large reservoirs.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Basin-Scale Aquatic Ecosystem Restoration</h3>
+        <p>Assessing aquatic biotic integrity, habitat connectivity, and biodiversity conservation across river-lake systems in the Yangtze River Basin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <h2 class="sec-title">Full Publications <span id="pub-count" style="font-size:0.95rem;color:#64748b;font-weight:normal;">(Loading...)</span></h2>
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search by title, author, journal, or year..." />
+      <select id="yearFilter"><option value="ALL">All Years</option></select>
+      <select id="indexFilter">
+        <option value="ALL">All Types</option>
+        <option value="SCI">SCI Indexed</option>
+        <option value="EI">EI Indexed</option>
+      </select>
+    </div>
+    <div class="archive-list" id="pubList">Loading publications from publications.csv...</div>
+  </section>
+
+  <section id="service">
+    <h2 class="sec-title">Academic Leadership &amp; Service</h2>
+    <div class="info-box">
+      <ul>
+        <li><strong>Editor-in-Chief</strong>, <i>Hydroecology and Engineering</i> (《水生态学杂志》)</li>
+        <li><strong>Director</strong>, Institute of Hydroecology, School of Water Resources and Hydropower Engineering, Wuhan University</li>
+        <li><strong>Chief Scientist</strong>, National Engineering Research Center of Eco-Environment in the Yangtze River Economic Belt</li>
+        <li><strong>Chief Scientist</strong>, National Basic Research Program of China (973 Program, 2015)</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  &copy; <span id="yr"></span> Prof. Jianbo Chang | Institute of Hydroecology, Wuhan University. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  let allPubs = [];
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { cell += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+        else if (ch === '\r' && next === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; i++; }
+        else if (ch === '\n' || ch === '\r') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; }
+        else { cell += ch; }
+      }
+    }
+    if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); }
+    return rows;
+  }
+
+  function renderList() {
+    const kw = document.getElementById('searchInput').value.toLowerCase();
+    const yr = document.getElementById('yearFilter').value;
+    const idxType = document.getElementById('indexFilter').value;
+    const box = document.getElementById('pubList');
+
+    const filtered = allPubs.filter(p => {
+      const mYr = (yr === 'ALL') || (p.year === yr);
+      const mIdx = (idxType === 'ALL') || (idxType === 'SCI' && p.isSCI) || (idxType === 'EI' && p.isEI);
+      const mKw = !kw || `${p.authors} ${p.title} ${p.journal} ${p.year}`.toLowerCase().includes(kw);
+      return mYr && mIdx && mKw;
+    });
+
+    document.getElementById('pub-count').textContent = `(${filtered.length} items)`;
+    if (filtered.length === 0) {
+      box.innerHTML = '<div style="padding:1rem;color:#64748b;">No matching publications found.</div>';
+      return;
+    }
+
+    box.innerHTML = filtered.map((p, i) => {
+      const tags = (p.isSCI ? '<span class="sci-pill">SCI</span>' : '') + (p.isEI ? '<span class="ei-pill">EI</span>' : '');
+      const pg = p.pages ? `, ${p.pages}` : '';
+      return `<div class="archive-item"><strong>[${i + 1}]</strong> ${p.authors} (${p.year}). <strong>${p.title}</strong>. <i>${p.journal}</i>${pg}. ${tags}</div>`;
+    }).join('');
+  }
+
+  fetch('publications.csv?v=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(txt => {
+      const rows = parseCSV(txt.replace(/^\uFEFF/, ''));
+      if (rows.length < 2) return;
+      const h = rows[0];
+      const cAuth = h.indexOf('作者'), cTitle = h.indexOf('题目'), cJour = h.indexOf('期刊'),
+            cYear = h.indexOf('年份'), cPage = h.indexOf('页码'), cSCI = h.indexOf('SCI'), cEI = h.indexOf('EI');
+      const yrs = new Set();
+
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.length < 2) continue;
+        const title = r[cTitle >= 0 ? cTitle : 1] || '';
+        if (!title) continue;
+        const year = (r[cYear >= 0 ? cYear : 3] || '').trim();
+        if (year) yrs.add(year);
+        allPubs.push({
+          authors: r[cAuth >= 0 ? cAuth : 0] || '',
+          title: title,
+          journal: r[cJour >= 0 ? cJour : 2] || '',
+          year: year,
+          pages: r[cPage >= 0 ? cPage : 4] || '',
+          isSCI: cSCI >= 0 && r[cSCI] && r[cSCI].trim() !== '',
+          isEI: cEI >= 0 && r[cEI] && r[cEI].trim() !== ''
+        });
+      }
+
+      const sel = document.getElementById('yearFilter');
+      Array.from(yrs).sort((a, b) => b.localeCompare(a)).forEach(y => {
+        const o = document.createElement('option');
+        o.value = y; o.textContent = y;
+        sel.appendChild(o);
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderList);
+      document.getElementById('yearFilter').addEventListener('change', renderList);
+      document.getElementById('indexFilter').addEventListener('change', renderList);
+      renderList();
+    })
+    .catch(e => {
+      document.getElementById('pubList').innerHTML = '<div style="color:#dc2626;">Error: ' + e.message + '</div>';
+    });
+</script>
+</body>
+</html>
+
